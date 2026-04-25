@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+
+  /* NEW COLOR THEME */
+  background: linear-gradient(135deg, #1a0026, #4b0082, #ff1493);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial;
+  color: white;
+  text-align: center;
+}
+
+/* Center Content */
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 42px;
+  text-shadow: 0 0 20px pink;
+}
+
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 25px pink;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  background: white;
+  color: #ff1493;
+  font-size: 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Heart Rain */
+.heart {
+  position: absolute;
+  top: -10px;
+  color: pink;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Click Explosion Hearts */
+.click-heart {
+  position: absolute;
+  color: #ff69b4;
+  font-size: 18px;
+  pointer-events: none;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y));
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Birthday My Sariiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii 💖</h1>
+
+  <!-- YOUR GIF -->
+  <img src="puuung-puuung-gif.gif">
+  <img src="puuung-kiss-puuung.gif">
+
+  <p>You are my forever ✨But <br>
+She Thinks I Don't Like Her 😔 </p>
+
+  <button onclick="location.href='message.html'">Please open My Heart</button>
+</div>
+
+<script>
+/* HEART RAIN */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+}
+setInterval(createHeart, 200);
+
+
+/* CLICK HEART EXPLOSION */
+document.addEventListener("click", function(e) {
+  for (let i = 0; i < 8; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("click-heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+
+    const x = (Math.random() - 0.5) * 200 + "px";
+    const y = (Math.random() - 0.5) * 200 + "px";
+
+    heart.style.setProperty("--x", x);
+    heart.style.setProperty("--y", y);
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 1000);
+  }
+});
+</script>
+
+</body>
+</html>

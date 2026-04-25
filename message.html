@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Message 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* COLORFUL BACKGROUND */
+  background: linear-gradient(135deg, #ff6a88, #ff99ac, #6a5cff);
+}
+
+/* MAIN BOX */
+.message-box {
+  max-width: 650px;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  animation: fadeIn 2s ease;
+  box-shadow: 0 0 30px rgba(255,255,255,0.4);
+}
+
+h2 {
+  color: #ffccff;
+  text-shadow: 0 0 10px pink;
+}
+
+/* TEXT ANIMATION */
+p {
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 100;
+  animation: textFade 3s forwards;
+  animation-delay: 1s;
+}
+
+/* BUTTON */
+button {
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: none;
+  background: #ff4e8b;
+  color: white;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px pink;
+}
+
+/* FLOATING PARTICLES */
+.particle {
+  position: absolute;
+  color: white;
+  font-size: 12px;
+  opacity: 0.6;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-10vh);
+  }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes textFade {
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="message-box">
+  <h2>To My Beautiful Girl 💖</h2>
+
+  <p>
+    Happy Birthday, my love ❤️<br><br>
+
+    From the moment you came into my life, everything changed.<br>
+    You brought light into my darkest days and turned simple moments into beautiful memories ✨<br><br>
+
+    Your smile… it’s my favorite thing in this world.<br>
+    Your voice… my peace.<br>
+    Your love… my greatest strength 💕<br><br>
+
+    I don’t just love you for who you are,<br>
+    I love you for how you make me feel… complete.<br><br>
+
+    No matter what happens, no matter where life takes us,<br>
+    I promise to stand by you, love you, and choose you every single day 💍<br><br>
+
+    You are not just my girlfriend…<br>
+    You are my heart, my happiness, my everything 💖
+  </p>
+
+ 
+
+<script>
+/* FLOATING PARTICLES */
+function createParticle() {
+  const p = document.createElement("div");
+  p.classList.add("particle");
+  p.innerHTML = "✨";
+
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(p);
+
+  setTimeout(() => {
+    p.remove();
+  }, 8000);
+}
+
+setInterval(createParticle, 300);
+</script>
+
+</body>
+</html>
